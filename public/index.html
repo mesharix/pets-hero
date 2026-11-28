@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets Hero | شريكك في رعاية حيوانك الأليف</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://pets-hero.com/wp-content/uploads/2018/11/pet-hero-logo.png">
+    <style>
+        :root {
+            --primary: #399af1;
+            --primary-dark: #1e7fd9;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --dark: #0c2340;
+            --light: #f8fafc;
+            --text-gray: #64748b;
+            --gradient-primary: linear-gradient(135deg, #399af1 0%, #0ea5e9 100%);
+            --gradient-secondary: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            --gradient-hero: linear-gradient(135deg, #0c2340 0%, #1e3a5f 50%, #2563eb 100%);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            letter-spacing: 0.01em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-md);
+            padding: 0.75rem 5%;
+        }
+
+        nav.scrolled .logo img {
+            height: 45px;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--dark);
+        }
+
+        nav.scrolled .nav-cta {
+            background: var(--gradient-primary);
+        }
+
+        .logo img {
+            height: 55px;
+            width: auto;
+            transition: height 0.3s;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-cta {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .lang-switch {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            transition: all 0.3s;
+        }
+
+        .lang-switch:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        nav.scrolled .lang-switch {
+            color: var(--dark);
+            background: #f1f5f9;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-hero);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 6rem;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1.5' fill='%23ffffff' fill-opacity='0.1'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-badge span {
+            background: var(--accent);
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-title-highlight {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            padding-top: 0.25rem;
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            line-height: 1.8;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gradient-secondary);
+            color: white;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(245, 158, 11, 0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            position: relative;
+            width: 300px;
+            height: 600px;
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.4);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #399af1 0%, #0ea5e9 50%, #399af1 100%);
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .phone-screen img {
+            width: 120px;
+            margin-bottom: 1rem;
+        }
+
+        .phone-screen h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .phone-screen p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: var(--primary-dark);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Services Section */
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s ease;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .service-icon.blue { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); }
+        .service-icon.green { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); }
+        .service-icon.orange { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Apps Section */
+        .apps-section {
+            background: linear-gradient(180deg, #f8fafc 0%, #e0f2fe 100%);
+        }
+
+        .apps-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .app-single-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .app-card,
+        .app-card-large {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .app-card-large {
+            text-align: center;
+        }
+
+        .app-card-large .app-card-header {
+            justify-content: center;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .app-card-large .app-icon {
+            margin: 0 auto;
+            width: 90px;
+            height: 90px;
+            font-size: 2.5rem;
+        }
+
+        .app-card-large .app-features {
+            text-align: right;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .download-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .download-btn.ios {
+            background: #000;
+        }
+
+        .download-btn.android {
+            background: var(--dark);
+        }
+
+        .app-card-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .app-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .app-icon.customer { background: var(--gradient-primary); }
+        .app-icon.vendor { background: var(--gradient-secondary); }
+
+        .app-card-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .app-card-header span {
+            display: block;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .app-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .app-features li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--dark);
+        }
+
+        .app-features li span {
+            flex: 1;
+            text-align: right;
+        }
+
+        .app-features .icon {
+            flex-shrink: 0;
+        }
+
+        .app-features li:last-child {
+            border-bottom: none;
+        }
+
+        .app-features .icon {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s;
+            min-width: 200px;
+        }
+
+        .download-btn:hover {
+            background: #1e3a5f;
+            transform: translateY(-2px);
+        }
+
+        .download-btn .store-icon {
+            font-size: 1.5rem;
+        }
+
+        .download-btn .store-logo {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .download-btn span {
+            text-align: right;
+        }
+
+        .download-btn .small {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .download-btn .big {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* AI Assistant Section */
+        .ai-section {
+            background: var(--gradient-hero);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .ai-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .ai-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .ai-content h2 span {
+            color: var(--secondary);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .ai-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .ai-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ai-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .ai-feature span {
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .ai-chat-preview {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .chat-header-text h4 {
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .chat-header-text span {
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-message {
+            max-width: 85%;
+            padding: 1rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .chat-message.bot {
+            background: #f1f5f9;
+            color: var(--dark);
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.user {
+            background: var(--gradient-primary);
+            color: white;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: white;
+        }
+
+        .founder-card {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            border-radius: 24px;
+            padding: 3rem;
+            align-items: center;
+        }
+
+        .founder-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(57, 154, 241, 0.3);
+            border: 4px solid var(--primary);
+        }
+
+        .founder-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .founder-info h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .founder-info .title {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .founder-info p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .credential {
+            background: white;
+            color: var(--primary-dark);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(180deg, #f8fafc 0%, #dbeafe 100%);
+        }
+
+        .contact-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin: 0 auto 1rem;
+        }
+
+        .contact-card h4 {
+            color: var(--dark);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-brand img {
+            height: 60px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.25rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 1000;
+        }
+
+        .chat-button {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            box-shadow: 0 8px 25px rgba(57, 154, 241, 0.4);
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(57, 154, 241, 0.4); }
+            50% { box-shadow: 0 8px 40px rgba(57, 154, 241, 0.6); }
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        /* Chatbot Modal */
+        .chatbot-modal {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .chatbot-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header-content {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chatbot-avatar {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .chatbot-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .chatbot-header p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .chatbot-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .chatbot-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            text-align: right;
+        }
+
+        .gender-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .gender-btn {
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .gender-btn:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .gender-btn.active {
+            border-color: var(--primary);
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .age-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s;
+            text-align: right;
+        }
+
+        .age-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(57, 154, 241, 0.1);
+        }
+
+        .upload-zone {
+            border: 3px dashed #399af1;
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+
+        .upload-zone:hover {
+            background: #e0f2fe;
+            border-color: #1e7fd9;
+        }
+
+        .upload-zone.dragover {
+            background: #dbeafe;
+            border-color: #0ea5e9;
+        }
+
+        .upload-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .upload-text {
+            color: var(--dark);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-hint {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+        }
+
+        .preview-container {
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .preview-image {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(57, 154, 241, 0.4);
+        }
+
+        .submit-button:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-state {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #399af1;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-container {
+            display: none;
+        }
+
+        .result-text {
+            background: #f8fafc;
+            padding: 1.25rem;
+            border-radius: 12px;
+            line-height: 1.8;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            white-space: pre-wrap;
+            text-align: right;
+        }
+
+        .vaccines-section {
+            background: #e0f2fe;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .vaccines-section h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .vaccines-schedule-section {
+            background: #d1fae5;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .vaccines-schedule-section h4 {
+            color: #047857;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .vaccine-check-item {
+            background: white;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .vaccine-check-item:hover {
+            background: #f0f9ff;
+        }
+
+        .vaccine-check-item.checked {
+            background: #d1fae5;
+            border-color: #10b981;
+        }
+
+        .vaccine-check-item .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .vaccine-check-item.checked .checkbox {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+
+        .vaccine-item {
+            background: white;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border-right: 3px solid #399af1;
+            text-align: right;
+        }
+
+        .vaccine-item:hover {
+            background: #f0f9ff;
+            box-shadow: 0 2px 8px rgba(57, 154, 241, 0.2);
+            transform: translateX(-3px);
+        }
+
+        .chat-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .popular-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .question-chip {
+            background: var(--gradient-primary);
+            border: 2px solid #1e7fd9;
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .question-chip:hover {
+            background: linear-gradient(135deg, #1e7fd9 0%, #0c5ca9 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(57, 154, 241, 0.4);
+        }
+
+        .chat-messages {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-message.user {
+            background: var(--gradient-primary);
+            text-align: right;
+            margin-left: 20%;
+        }
+
+        .chat-message.agent {
+            background: white;
+            text-align: right;
+            margin-right: 20%;
+            border-right: 3px solid #399af1;
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #399af1;
+        }
+
+        .chat-send-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .chat-send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(57, 154, 241, 0.3);
+        }
+
+        .chat-send-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .reset-button {
+            width: 100%;
+            padding: 0.875rem;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-button:hover {
+            background: #5a6268;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .ai-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 1;
+            }
+
+            .hero-image {
+                order: 2;
+            }
+
+            .hero p {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .apps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .founder-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .ai-features {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-overlay {
+                padding: 1rem;
+            }
+
+            .chatbot-modal {
+                max-width: 90%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .phone-mockup {
+                width: 250px;
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <img src="https://pets-hero.com/wp-content/uploads/2018/11/pet-hero-logo.png" alt="Pets Hero Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#apps">التطبيقات</a></li>
+            <li><a href="#ai-assistant">المساعد الذكي</a></li>
+            <li><a href="#founder">من نحن</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <div style="display: flex; align-items: center;">
+            <a href="en.html" class="lang-switch">English</a>
+            <a href="#apps" class="nav-cta">حمّل التطبيق</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>جديد</span>
+                    منصة متكاملة لرعاية الحيوانات الأليفة
+                </div>
+                <h1>شريكك في</h1>
+                <div class="hero-title-highlight">رعاية حيوانك الأليف</div>
+                <p class="hero-subtitle">Your Partner For Pet Care</p>
+                <p>نحن ملتزمون بتقديم خدمات ومنتجات استثنائية لحيواناتك الأليفة المحبوبة. منصة شاملة تجمع مقدمي الخدمات، الأطباء البيطريين، ومتاجر المنتجات في مكان واحد.</p>
+                <div class="hero-buttons">
+                    <a href="#apps" class="btn btn-primary">
+                        📱 حمّل التطبيق الآن
+                    </a>
+                    <a href="#services" class="btn btn-secondary">
+                        اكتشف خدماتنا
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <img src="https://pets-hero.com/wp-content/uploads/2018/11/pet-hero-logo.png" alt="Pets Hero">
+                        <h3>Pets Hero</h3>
+                        <p>كل ما يحتاجه حيوانك الأليف في تطبيق واحد</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-badge">خدماتنا</div>
+            <h2>ثلاث فئات رئيسية لخدمتك</h2>
+            <p>نوفر لك كل ما تحتاجه لرعاية حيوانك الأليف من خلال شبكة واسعة من مقدمي الخدمات</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon blue">🛁</div>
+                <h3>مقدمو الخدمات</h3>
+                <p>خدمات رعاية شاملة تشمل العناية والتجميل، الإيواء، رعاية الحيوانات، التدريب، وخدمات النقل لحيوانك الأليف.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon green">🏪</div>
+                <h3>متاجر المنتجات</h3>
+                <p>منتجات حيوانات أليفة فاخرة مع خيارات طلب وتوصيل سهلة. كل ما يحتاجه حيوانك من طعام ومستلزمات.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon orange">👨‍⚕️</div>
+                <h3>الأطباء البيطريون</h3>
+                <p>استشارات طبية متخصصة عبر الإنترنت وفي العيادة من أفضل الأطباء البيطريين المعتمدين.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apps Section -->
+    <section class="apps-section" id="apps">
+        <div class="section-header">
+            <div class="section-badge">التطبيق</div>
+            <h2>حمّل تطبيق Pets Hero</h2>
+            <p>كل ما يحتاجه حيوانك الأليف في تطبيق واحد</p>
+        </div>
+
+        <div class="apps-container">
+            <!-- Customer App -->
+            <div class="app-card">
+                <div class="app-card-header">
+                    <div class="app-icon customer">🐾</div>
+                    <div>
+                        <h3>Pets Hero</h3>
+                        <span>تطبيق أصحاب الحيوانات الأليفة</span>
+                    </div>
+                </div>
+                <ul class="app-features">
+                    <li>
+                        <div class="icon">🔔</div>
+                        <span>تنبيهات وتذكيرات التطعيم</span>
+                    </li>
+                    <li>
+                        <div class="icon">🛒</div>
+                        <span>متجر منتجات فاخرة</span>
+                    </li>
+                    <li>
+                        <div class="icon">✨</div>
+                        <span>خدمات العناية والتجميل</span>
+                    </li>
+                    <li>
+                        <div class="icon">👨‍⚕️</div>
+                        <span>استشارات بيطرية</span>
+                    </li>
+                </ul>
+                <div class="download-buttons">
+                    <a href="https://apps.apple.com" target="_blank" class="download-btn ios">
+                        <svg class="store-logo" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        </svg>
+                        <span>
+                            <span class="small">حمّل من</span><br>
+                            <span class="big">App Store</span>
+                        </span>
+                    </a>
+                    <a href="https://play.google.com/store" target="_blank" class="download-btn android">
+                        <svg class="store-logo" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                        </svg>
+                        <span>
+                            <span class="small">متوفر على</span><br>
+                            <span class="big">Google Play</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Vendor App -->
+            <div class="app-card">
+                <div class="app-card-header">
+                    <div class="app-icon vendor">💼</div>
+                    <div>
+                        <h3>Pets Hero Vendor</h3>
+                        <span>تطبيق مقدمي الخدمات</span>
+                    </div>
+                </div>
+                <ul class="app-features">
+                    <li>
+                        <div class="icon">📊</div>
+                        <span>لوحة تحكم شاملة</span>
+                    </li>
+                    <li>
+                        <div class="icon">📦</div>
+                        <span>إدارة الطلبات والمواعيد</span>
+                    </li>
+                    <li>
+                        <div class="icon">💰</div>
+                        <span>تتبع الأرباح والمدفوعات</span>
+                    </li>
+                    <li>
+                        <div class="icon">⭐</div>
+                        <span>التقييمات ومراجعات العملاء</span>
+                    </li>
+                </ul>
+                <div class="download-buttons">
+                    <a href="https://apps.apple.com" target="_blank" class="download-btn ios">
+                        <svg class="store-logo" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                        </svg>
+                        <span>
+                            <span class="small">حمّل من</span><br>
+                            <span class="big">App Store</span>
+                        </span>
+                    </a>
+                    <a href="https://play.google.com/store" target="_blank" class="download-btn android">
+                        <svg class="store-logo" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                        </svg>
+                        <span>
+                            <span class="small">متوفر على</span><br>
+                            <span class="big">Google Play</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section class="ai-section" id="ai-assistant">
+        <div class="ai-container">
+            <div class="ai-content">
+                <h2>مساعدك الذكي<br><span>لرعاية القطط</span></h2>
+                <p>تقنية الذكاء الاصطناعي المتقدمة تساعدك في التعرف على سلالة قطتك وتقديم نصائح مخصصة للعناية بها. ارفع صورة قطتك واحصل على إرشادات متخصصة!</p>
+
+                <div class="ai-features">
+                    <div class="ai-feature">
+                        <div class="ai-feature-icon">📸</div>
+                        <span>تحليل الصور</span>
+                    </div>
+                    <div class="ai-feature">
+                        <div class="ai-feature-icon">🐱</div>
+                        <span>تحديد السلالة</span>
+                    </div>
+                    <div class="ai-feature">
+                        <div class="ai-feature-icon">🍽️</div>
+                        <span>نصائح التغذية</span>
+                    </div>
+                    <div class="ai-feature">
+                        <div class="ai-feature-icon">📅</div>
+                        <span>جدولة المواعيد</span>
+                    </div>
+                </div>
+
+                <a href="/ai-assistant.html" class="btn btn-primary">
+                    🤖 جرّب المساعد الذكي
+                </a>
+            </div>
+
+            <div class="ai-chat-preview">
+                <div class="chat-header">
+                    <div class="chat-avatar">🐱</div>
+                    <div class="chat-header-text">
+                        <h4>بطل الحيوانات الأليفة</h4>
+                        <span>● متصل الآن</span>
+                    </div>
+                </div>
+                <div class="chat-messages">
+                    <div class="chat-message bot">
+                        يا هلا والله! 🐱 عشان أقدر أساعدك بأفضل طريقة، ممكن ترفع لي صورة واضحة لقطك الحلو؟ وأبي أعرف هو ذكر ولا أنثى وكم عمره؟
+                    </div>
+                    <div class="chat-message user">
+                        هذا قطي عمره 3 شهور وهو ذكر
+                    </div>
+                    <div class="chat-message bot">
+                        ما شاء الله! قطك من سلالة الشيرازي الجميلة. هذي السلالة تحتاج عناية خاصة بشعرها. خليني أعطيك نصائح مفصلة... 🐾
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="team-section" id="founder">
+        <div class="section-header">
+            <div class="section-badge">القيادة</div>
+            <h2>المؤسس والرئيس التنفيذي</h2>
+        </div>
+
+        <div class="founder-card">
+            <div class="founder-image">
+                    <img src="https://pets-hero.com/wp-content/uploads/2025/01/WhatsApp-Image-2025-01-24-at-10.37.12-PM-1.jpeg" alt="الأستاذ يزيد الحياف">
+                </div>
+            <div class="founder-info">
+                <h3>الأستاذ يزيد الحياف</h3>
+                <p class="title">المؤسس والرئيس التنفيذي</p>
+                <p>خبرة تزيد عن 18 عاماً كمدير مالي في مختلف القطاعات. مؤسس العديد من المشاريع الناجحة منها: مكتب يزيد الحياف للمحاسبة، مالا لتقييم الأعمال، نبت، أمين كير، وبطل الحيوانات الأليفة.</p>
+                <div class="credentials">
+                    <span class="credential">CPA</span>
+                    <span class="credential">SOCPA</span>
+                    <span class="credential">ASA</span>
+                    <span class="credential">CME1</span>
+                    <span class="credential">أمين تفليسة</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <div class="section-badge">تواصل معنا</div>
+            <h2>نحن هنا لمساعدتك</h2>
+            <p>تواصل معنا لأي استفسار أو اقتراح</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h4>العنوان</h4>
+                <p>6746 أحمد فتحي زغلول 2599<br>حي التعاون، الرياض<br>المملكة العربية السعودية</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h4>الهاتف</h4>
+                <p><a href="tel:+966539222742">+966-53-922-2742</a></p>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <h4>البريد الإلكتروني</h4>
+                <p><a href="mailto:info@pets-hero.com">info@pets-hero.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="https://pets-hero.com/wp-content/uploads/2018/11/pet-hero-logo.png" alt="Pets Hero Logo">
+                <p>شريكك في رعاية حيوانك الأليف. نقدم منصة متكاملة تجمع مقدمي الخدمات، الأطباء البيطريين، ومتاجر منتجات الحيوانات الأليفة.</p>
+                <div class="social-links">
+                    <a href="https://www.tiktok.com/@pets_hero" target="_blank" title="TikTok">🎵</a>
+                    <a href="https://www.instagram.com/pets_hero_sa" target="_blank" title="Instagram">📷</a>
+                    <a href="tel:+966539222742" title="اتصل بنا">📞</a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#apps">التطبيقات</a></li>
+                    <li><a href="#ai-assistant">المساعد الذكي</a></li>
+                    <li><a href="#founder">من نحن</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>خدماتنا</h4>
+                <ul>
+                    <li><a href="#services">العناية والتجميل</a></li>
+                    <li><a href="#services">الإيواء والرعاية</a></li>
+                    <li><a href="#services">استشارات بيطرية</a></li>
+                    <li><a href="#services">متجر المنتجات</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><a href="#contact">الرياض، السعودية</a></li>
+                    <li><a href="tel:+966539222742">+966-53-922-2742</a></li>
+                    <li><a href="mailto:info@pets-hero.com">info@pets-hero.com</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Pets Hero. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+        <div class="chatbot-modal" id="chatbotModal">
+            <div class="chatbot-header">
+                <div class="chatbot-header-content">
+                    <div class="chatbot-avatar">🐱</div>
+                    <div>
+                        <h3>مستشار العناية بالقطط</h3>
+                        <p>أدخل معلومات قطتك</p>
+                    </div>
+                </div>
+                <button class="chatbot-close" onclick="closeChatbot()">×</button>
+            </div>
+
+            <div class="chatbot-body" id="chatbotBody">
+                <!-- Form Section -->
+                <div id="formSection">
+                    <div class="form-group">
+                        <label class="form-label">جنس القط</label>
+                        <div class="gender-buttons">
+                            <button class="gender-btn" data-gender="male" onclick="selectGender('male')">
+                                <span>♂️</span>
+                                <span>ذكر</span>
+                            </button>
+                            <button class="gender-btn" data-gender="female" onclick="selectGender('female')">
+                                <span>♀️</span>
+                                <span>أنثى</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">عمر القط (بالشهور)</label>
+                        <input type="number" id="catAge" class="age-input" placeholder="مثال: 3" min="1" max="240">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">صورة القط</label>
+                        <div class="upload-zone" id="uploadZone">
+                            <div class="upload-icon">📸</div>
+                            <div class="upload-text">اضغط لرفع صورة قطك</div>
+                            <div class="upload-hint">JPG, PNG, HEIC</div>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+
+                        <div class="preview-container" id="previewContainer">
+                            <img id="previewImage" class="preview-image">
+                        </div>
+                    </div>
+
+                    <button class="submit-button" id="submitButton" disabled onclick="analyzePhoto()">
+                        تحليل قطتي 🔍
+                    </button>
+                </div>
+
+                <!-- Loading Section -->
+                <div class="loading-state" id="loadingState">
+                    <div class="spinner"></div>
+                    <p>جاري تحليل سلالة قطتك وإعداد التوصيات...</p>
+                </div>
+
+                <!-- Result Section -->
+                <div class="result-container" id="resultContainer">
+                    <div class="result-text" id="resultText"></div>
+
+                    <div class="vaccines-section">
+                        <h4>💉 حدد التطعيمات التي أخذها قطك</h4>
+                        <p style="font-size: 0.85rem; color: #666; margin-bottom: 1rem;">اضغط على التطعيمات التي أخذها قطك بالفعل، ثم اضغط "عرض الجدول"</p>
+                        <div id="vaccinesCheckList"></div>
+                        <button class="submit-button" id="showScheduleBtn" onclick="showVaccineSchedule()" style="margin-top: 1rem;">
+                            عرض جدول التطعيمات المتبقية 📅
+                        </button>
+                    </div>
+
+                    <div class="vaccines-schedule-section" id="vaccinesScheduleSection" style="display: none;">
+                        <h4>📅 جدول التطعيمات المتبقية</h4>
+                        <div id="vaccinesList"></div>
+                    </div>
+
+                    <!-- Chat Section -->
+                    <div class="chat-section">
+                        <h4 style="margin-bottom: 1rem; color: var(--dark);">💬 هل لديك أسئلة أخرى عن قطتك؟</h4>
+
+                        <!-- Popular Questions -->
+                        <div class="popular-questions" id="popularQuestions">
+                            <div class="question-chip" onclick="askQuestion('ما هو أفضل طعام لهذه السلالة؟')">🍽️ أفضل طعام</div>
+                            <div class="question-chip" onclick="askQuestion('كيف أعتني بفراء قطتي؟')">✨ العناية بالفراء</div>
+                            <div class="question-chip" onclick="askQuestion('ما هي المشاكل الصحية الشائعة؟')">🏥 المشاكل الصحية</div>
+                            <div class="question-chip" onclick="askQuestion('كم مرة يجب أن أحمم قطتي؟')">🛁 الاستحمام</div>
+                            <div class="question-chip" onclick="askQuestion('ما هي نصائح تربية القطط في الصيف؟')">☀️ نصائح الصيف</div>
+                            <div class="question-chip" onclick="askQuestion('كيف أدرب قطتي على الليتر بوكس؟')">📦 تدريب الليتر</div>
+                        </div>
+
+                        <div class="chat-messages" id="chatMessages"></div>
+                        <div class="chat-input-group">
+                            <button class="chat-send-btn" id="chatSendBtn" onclick="sendChatMessage()">إرسال</button>
+                            <input type="text" class="chat-input" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                        </div>
+                    </div>
+
+                    <button class="reset-button" onclick="resetForm()">تحليل قطة أخرى</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form functionality
+        let selectedFile = null;
+        let selectedGender = null;
+        let vaccinesData = [];
+        let completedVaccines = [];
+        let currentCatAge = 0;
+        let catAnalysisResult = '';
+        let chatHistory = [];
+
+        function openChatbot() {
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeChatbot() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target === document.getElementById('modalOverlay')) {
+                closeChatbot();
+            }
+        }
+
+        function selectGender(gender) {
+            selectedGender = gender;
+            document.querySelectorAll('.gender-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-gender="${gender}"]`).classList.add('active');
+            checkFormValid();
+        }
+
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImage = document.getElementById('previewImage');
+        const catAge = document.getElementById('catAge');
+        const submitButton = document.getElementById('submitButton');
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            handleFile(e.target.files[0]);
+        });
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            handleFile(e.dataTransfer.files[0]);
+        });
+
+        catAge.addEventListener('input', checkFormValid);
+
+        function handleFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                alert('الرجاء اختيار ملف صورة صحيح');
+                return;
+            }
+
+            selectedFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImage.src = e.target.result;
+                previewContainer.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+            checkFormValid();
+        }
+
+        function checkFormValid() {
+            const isValid = selectedGender && catAge.value && selectedFile;
+            submitButton.disabled = !isValid;
+        }
+
+        async function analyzePhoto() {
+            if (!selectedFile || !selectedGender || !catAge.value) return;
+
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('loadingState').style.display = 'block';
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            formData.append('catAge', catAge.value);
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                const genderText = selectedGender === 'male' ? 'ذكر' : 'أنثى';
+                const enrichedResponse = `معلومات قطك:\n- الجنس: ${genderText}\n- العمر: ${catAge.value} شهور\n\n${data.response}`;
+
+                catAnalysisResult = enrichedResponse;
+                chatHistory = []; // Reset chat history
+                document.getElementById('chatMessages').innerHTML = ''; // Clear previous chat
+                document.getElementById('resultText').textContent = enrichedResponse;
+
+                if (data.vaccines && Array.isArray(data.vaccines)) {
+                    vaccinesData = data.vaccines;
+                    completedVaccines = []; // Reset completed vaccines
+                    currentCatAge = parseInt(catAge.value);
+
+                    // Show vaccines as checkboxes first
+                    document.getElementById('vaccinesCheckList').innerHTML = data.vaccines.map((v, index) => {
+                        return `<div class="vaccine-check-item" data-index="${index}" onclick="toggleVaccineCheck(${index})">
+                            <div class="checkbox"></div>
+                            <div>
+                                <strong>${v.name}</strong>
+                                <div style="font-size: 0.8rem; color: #666;">الأسبوع ${v.weeks}</div>
+                            </div>
+                        </div>`;
+                    }).join('');
+
+                    // Hide schedule section initially
+                    document.getElementById('vaccinesScheduleSection').style.display = 'none';
+                } else {
+                    document.querySelector('.vaccines-section').style.display = 'none';
+                }
+
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('resultContainer').style.display = 'block';
+
+            } catch (error) {
+                console.error('Error details:', error);
+                alert('خطأ في تحليل الصورة: ' + (error.message || 'حدث خطأ غير معروف'));
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('formSection').style.display = 'block';
+            }
+        }
+
+        function scheduleVaccine(index) {
+            const vaccine = vaccinesData[index];
+
+            // Use the date calculated by the server
+            let appointmentDate;
+            if (vaccine.scheduledDate) {
+                appointmentDate = new Date(vaccine.scheduledDate);
+            } else {
+                // Fallback: calculate locally if server didn't provide date
+                const catAgeInWeeks = (currentCatAge * 4.33);
+                const weeksUntilVaccine = vaccine.weeks - catAgeInWeeks;
+                appointmentDate = new Date();
+                if (weeksUntilVaccine > 0) {
+                    appointmentDate.setDate(appointmentDate.getDate() + Math.round(weeksUntilVaccine * 7));
+                } else {
+                    appointmentDate.setDate(appointmentDate.getDate() + 7 + (index * 7));
+                }
+            }
+
+            // Set time to 10:00 AM
+            appointmentDate.setHours(10, 0, 0, 0);
+
+            // End time (1 hour later)
+            const endDate = new Date(appointmentDate.getTime() + 60 * 60 * 1000);
+
+            // Format date for ICS (local time, not UTC)
+            const formatDate = (date) => {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                const seconds = String(date.getSeconds()).padStart(2, '0');
+                return `${year}${month}${day}T${hours}${minutes}${seconds}`;
+            };
+
+            const uid = `vaccine-${Date.now()}-${index}@petshero`;
+            const icsContent = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pets Hero//Cat Care//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Riyadh
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0300
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:${uid}
+DTSTAMP:${formatDate(new Date())}
+DTSTART;TZID=Asia/Riyadh:${formatDate(appointmentDate)}
+DTEND;TZID=Asia/Riyadh:${formatDate(endDate)}
+SUMMARY:${vaccine.name}
+DESCRIPTION:تطعيم القط - الأسبوع ${vaccine.weeks} - من تطبيق Pets Hero
+LOCATION:العيادة البيطرية
+STATUS:CONFIRMED
+SEQUENCE:0
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:تذكير: موعد تطعيم القط غداً
+END:VALARM
+END:VEVENT
+END:VCALENDAR`;
+
+            // Create and download ICS file
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `vaccine-${vaccine.weeks}-weeks.ics`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            // Visual feedback
+            const vaccineItem = document.querySelectorAll('.vaccine-item')[index];
+            vaccineItem.style.background = '#e8f5e9';
+            vaccineItem.querySelector('span').textContent = '✓ تم التحميل';
+
+            alert(`📅 تم تحميل ملف التقويم!\n\nافتح الملف لإضافة "${vaccine.name}" إلى تقويمك.\n\nالتاريخ: ${appointmentDate.toLocaleDateString('ar-SA')}`);
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendChatMessage();
+        }
+
+        function toggleVaccineCheck(index) {
+            const item = document.querySelector(`.vaccine-check-item[data-index="${index}"]`);
+
+            if (completedVaccines.includes(index)) {
+                // Uncheck
+                completedVaccines = completedVaccines.filter(i => i !== index);
+                item.classList.remove('checked');
+                item.querySelector('.checkbox').textContent = '';
+            } else {
+                // Check
+                completedVaccines.push(index);
+                item.classList.add('checked');
+                item.querySelector('.checkbox').textContent = '✓';
+            }
+        }
+
+        function showVaccineSchedule() {
+            // Get vaccines that are not completed
+            const remainingVaccines = vaccinesData.filter((v, index) => !completedVaccines.includes(index));
+
+            if (remainingVaccines.length === 0) {
+                alert('🎉 ممتاز! قطتك أخذت جميع التطعيمات المطلوبة!');
+                document.getElementById('vaccinesScheduleSection').style.display = 'none';
+                return;
+            }
+
+            // Show schedule section
+            document.getElementById('vaccinesScheduleSection').style.display = 'block';
+
+            // Display remaining vaccines with schedule
+            document.getElementById('vaccinesList').innerHTML = remainingVaccines.map((v) => {
+                const originalIndex = vaccinesData.indexOf(v);
+                const dateStr = v.scheduledDate ? new Date(v.scheduledDate).toLocaleDateString('ar-SA') : '';
+                const statusText = v.isPastDue ? '⚠️ متأخر' : '📅';
+                return `<div class="vaccine-item" onclick="scheduleVaccine(${originalIndex})" style="cursor: pointer; transition: all 0.2s;">
+                    <strong>${v.name}</strong>
+                    <div style="font-size: 0.85rem; color: #666; margin-top: 4px;">
+                        ${statusText} الموعد المقترح: ${dateStr}
+                    </div>
+                    <span style="color: #399af1; float: left;">➕ إضافة للتقويم</span>
+                </div>`;
+            }).join('');
+
+            // Scroll to schedule section
+            document.getElementById('vaccinesScheduleSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function sendChatMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatSendBtn = document.getElementById('chatSendBtn');
+            const message = chatInput.value.trim();
+
+            if (!message) return;
+
+            // Disable input while processing
+            chatInput.disabled = true;
+            chatSendBtn.disabled = true;
+
+            // Add user message to chat
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'chat-message user';
+            userMessageDiv.textContent = message;
+            chatMessages.appendChild(userMessageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Clear input
+            chatInput.value = '';
+
+            // Add to history
+            chatHistory.push({ role: 'user', content: message });
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: message,
+                        context: {
+                            gender: selectedGender,
+                            age: currentCatAge,
+                            analysis: catAnalysisResult
+                        },
+                        history: chatHistory
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.response) {
+                    // Add agent response to chat
+                    const agentMessageDiv = document.createElement('div');
+                    agentMessageDiv.className = 'chat-message agent';
+                    agentMessageDiv.textContent = data.response;
+                    chatMessages.appendChild(agentMessageDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    // Add to history
+                    chatHistory.push({ role: 'assistant', content: data.response });
+                } else {
+                    throw new Error(data.error || 'Unknown error');
+                }
+            } catch (error) {
+                console.error('Chat error:', error);
+                alert('حدث خطأ في إرسال الرسالة');
+            } finally {
+                // Re-enable input
+                chatInput.disabled = false;
+                chatSendBtn.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('resultContainer').style.display = 'none';
+            document.getElementById('formSection').style.display = 'block';
+            document.querySelector('.vaccines-section').style.display = 'block';
+            previewContainer.style.display = 'none';
+            selectedFile = null;
+            selectedGender = null;
+            fileInput.value = '';
+            catAge.value = '';
+            document.querySelectorAll('.gender-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            submitButton.disabled = true;
+        }
+    </script>
+</body>
+</html>

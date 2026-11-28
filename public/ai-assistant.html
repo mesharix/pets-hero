@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعد الذكي | Pets Hero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://pets-hero.com/wp-content/uploads/2018/11/pet-hero-logo.png">
+    <style>
+        :root {
+            --primary: #399af1;
+            --primary-dark: #1e7fd9;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --dark: #0c2340;
+            --light: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #399af1 0%, #0ea5e9 100%);
+            --gradient-hero: linear-gradient(135deg, #0c2340 0%, #1e3a5f 50%, #2563eb 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--light);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            letter-spacing: 0.01em;
+            line-height: 1.7;
+        }
+
+        /* Header */
+        .header {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gradient-hero);
+            color: white;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* Progress Steps */
+        .progress-container {
+            background: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: #f1f5f9;
+            border-radius: 50px;
+            color: #64748b;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .progress-step.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .progress-step.completed {
+            background: #d1fae5;
+            color: var(--accent);
+        }
+
+        .progress-step .step-num {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .progress-step.active .step-num {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .progress-step.completed .step-num {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: none;
+        }
+
+        .section-card.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .section-header h2 {
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .section-header p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Step 1: Cat Info */
+        .breed-choice {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .breed-option {
+            flex: 1;
+            padding: 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .breed-option:hover {
+            border-color: var(--primary);
+        }
+
+        .breed-option.active {
+            border-color: var(--primary);
+            background: #e0f2fe;
+        }
+
+        .breed-option-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .breed-option h4 {
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .breed-option p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .breed-input-section {
+            display: none;
+            margin-top: 1.5rem;
+        }
+
+        .breed-input-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .gender-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .gender-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+        }
+
+        .gender-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .gender-btn.active {
+            border-color: var(--primary);
+            background: #e0f2fe;
+        }
+
+        .gender-btn span:first-child {
+            font-size: 1.5rem;
+        }
+
+        .text-input, .age-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            text-align: right;
+            direction: rtl;
+        }
+
+        /* Fix for numeric input - numbers should be LTR */
+        .age-input {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .text-input:focus, .age-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .upload-zone {
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary);
+            background: #e0f2fe;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-text {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .upload-hint {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+
+        .preview-container {
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .preview-image {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(57, 154, 241, 0.4);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-success {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Analysis Result */
+        .analysis-result {
+            background: #ecfdf5;
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .analysis-result.show {
+            display: block;
+        }
+
+        .analysis-result h4 {
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .analysis-content {
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* Step 2: Vaccines */
+        .vaccine-check-item {
+            background: #f8fafc;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .vaccine-check-item:hover {
+            background: #f0f9ff;
+        }
+
+        .vaccine-check-item.checked {
+            background: #d1fae5;
+            border-color: var(--accent);
+        }
+
+        .vaccine-check-item .checkbox {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .vaccine-check-item.checked .checkbox {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .vaccine-info {
+            flex: 1;
+        }
+
+        .vaccine-info strong {
+            display: block;
+            color: var(--dark);
+        }
+
+        .vaccine-info span {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .vaccines-schedule-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f1f5f9;
+            display: none;
+        }
+
+        .vaccines-schedule-section.show {
+            display: block;
+        }
+
+        .schedule-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-right: 4px solid var(--primary);
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .schedule-item.past-due {
+            border-right-color: var(--secondary);
+            background: #fffbeb;
+        }
+
+        .schedule-info strong {
+            display: block;
+            color: var(--dark);
+        }
+
+        .schedule-info span {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .schedule-action {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .schedule-action:hover {
+            opacity: 0.9;
+        }
+
+        /* Step 3: Chat */
+        .chat-container {
+            background: #f8fafc;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 1rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .chat-header h3 {
+            font-size: 1.1rem;
+        }
+
+        .chat-header span {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .chat-messages {
+            padding: 1.5rem;
+            min-height: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: 16px;
+            max-width: 85%;
+            line-height: 1.8;
+        }
+
+        .chat-message.agent {
+            background: white;
+            color: var(--dark);
+            border-bottom-right-radius: 4px;
+            margin-left: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .chat-message.user {
+            background: var(--gradient-primary);
+            color: white;
+            border-bottom-left-radius: 4px;
+            margin-right: auto;
+        }
+
+        /* Format AI responses */
+        .chat-message.agent strong {
+            color: var(--primary-dark);
+        }
+
+        .chat-message.agent br + br {
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .popular-questions {
+            padding: 1rem 1.5rem;
+            background: white;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .question-chip {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .question-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(57, 154, 241, 0.4);
+        }
+
+        .chat-input-container {
+            padding: 1rem 1.5rem;
+            background: white;
+            display: flex;
+            gap: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .chat-send-btn {
+            padding: 1rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .chat-send-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .chat-send-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        /* Cat Profile Summary */
+        .cat-profile-summary {
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cat-profile-summary img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+
+        .cat-profile-summary .no-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .cat-profile-info strong {
+            display: block;
+            color: var(--dark);
+        }
+
+        .cat-profile-info span {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .progress-steps {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .progress-step {
+                justify-content: center;
+            }
+
+            .breed-choice {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo">
+            <img src="https://pets-hero.com/wp-content/uploads/2018/11/pet-hero-logo.png" alt="Pets Hero">
+        </a>
+        <a href="/" class="back-btn">
+            ← العودة للرئيسية
+        </a>
+    </header>
+
+    <!-- Progress Steps -->
+    <div class="progress-container">
+        <div class="progress-steps">
+            <div class="progress-step active" data-step="1" onclick="goToStep(1)">
+                <div class="step-num">1</div>
+                <span>معلومات القط</span>
+            </div>
+            <div class="progress-step" data-step="2" onclick="goToStep(2)">
+                <div class="step-num">2</div>
+                <span>جدول التطعيمات</span>
+            </div>
+            <div class="progress-step" data-step="3" onclick="goToStep(3)">
+                <div class="step-num">3</div>
+                <span>محادثة المساعد</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-container">
+        <!-- Step 1: Cat Information -->
+        <div class="section-card active" id="step1Section">
+            <div class="section-header">
+                <div class="section-icon">🐱</div>
+                <div>
+                    <h2>معلومات قطتك</h2>
+                    <p>أخبرنا عن قطتك لنقدم لك أفضل النصائح</p>
+                </div>
+            </div>
+
+            <!-- Breed Choice -->
+            <div class="form-group">
+                <label class="form-label">كيف تريد تحديد سلالة قطتك؟</label>
+                <div class="breed-choice">
+                    <div class="breed-option" data-method="manual" onclick="selectBreedMethod('manual')">
+                        <div class="breed-option-icon">✏️</div>
+                        <h4>أعرف السلالة</h4>
+                        <p>سأكتب اسم السلالة</p>
+                    </div>
+                    <div class="breed-option" data-method="photo" onclick="selectBreedMethod('photo')">
+                        <div class="breed-option-icon">📸</div>
+                        <h4>لا أعرف السلالة</h4>
+                        <p>سأرفع صورة للتحليل</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manual Breed Input -->
+            <div class="breed-input-section" id="manualBreedSection">
+                <div class="form-group">
+                    <label class="form-label">اسم السلالة</label>
+                    <input type="text" id="breedInput" class="text-input" placeholder="مثال: شيرازي، سيامي، بريطاني قصير الشعر...">
+                </div>
+            </div>
+
+            <!-- Photo Upload -->
+            <div class="breed-input-section" id="photoBreedSection">
+                <div class="form-group">
+                    <label class="form-label">صورة القط</label>
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-icon">📸</div>
+                        <div class="upload-text">اضغط لرفع صورة واضحة لقطك</div>
+                        <div class="upload-hint">JPG, PNG, HEIC</div>
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    <div class="preview-container" id="previewContainer">
+                        <img id="previewImage" class="preview-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Fields -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">جنس القط</label>
+                    <div class="gender-buttons">
+                        <button class="gender-btn" data-gender="male" onclick="selectGender('male')">
+                            <span>♂️</span>
+                            <span>ذكر</span>
+                        </button>
+                        <button class="gender-btn" data-gender="female" onclick="selectGender('female')">
+                            <span>♀️</span>
+                            <span>أنثى</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">عمر القط (بالشهور)</label>
+                    <input type="number" min="1" max="240" id="catAge" class="age-input" placeholder="3">
+                </div>
+            </div>
+
+            <!-- Analysis Result -->
+            <div class="analysis-result" id="analysisResult">
+                <h4>✅ نتيجة التحليل</h4>
+                <div class="analysis-content" id="analysisContent"></div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>جاري تحليل سلالة قطتك...</p>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="analyzeBtn" disabled onclick="analyzeBreed()">
+                تحليل وتحديد السلالة 🔍
+            </button>
+
+            <button class="btn btn-success btn-full" id="nextToStep2Btn" style="display: none; margin-top: 1rem;" onclick="goToStep(2)">
+                التالي: جدول التطعيمات ←
+            </button>
+        </div>
+
+        <!-- Step 2: Vaccines -->
+        <div class="section-card" id="step2Section">
+            <div class="section-header">
+                <div class="section-icon">💉</div>
+                <div>
+                    <h2>جدول التطعيمات</h2>
+                    <p>حدد التطعيمات التي أخذها قطك لنعرض لك الجدول المتبقي</p>
+                </div>
+            </div>
+
+            <!-- Cat Profile Summary -->
+            <div class="cat-profile-summary" id="catProfileSummary">
+                <div class="no-image" id="catSummaryImage">🐱</div>
+                <div class="cat-profile-info">
+                    <strong id="catSummaryBreed">السلالة</strong>
+                    <span id="catSummaryDetails">الجنس • العمر</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">حدد التطعيمات التي أخذها قطك بالفعل:</label>
+                <div id="vaccinesCheckList"></div>
+            </div>
+
+            <button class="btn btn-primary btn-full" onclick="showVaccineSchedule()">
+                عرض جدول التطعيمات المتبقية 📅
+            </button>
+
+            <!-- Vaccine Schedule -->
+            <div class="vaccines-schedule-section" id="vaccinesScheduleSection">
+                <h4 style="margin-bottom: 1rem; color: var(--dark);">📅 التطعيمات المتبقية:</h4>
+                <div id="vaccinesList"></div>
+            </div>
+
+            <button class="btn btn-success btn-full" style="margin-top: 1.5rem;" onclick="goToStep(3)">
+                التالي: محادثة المساعد ←
+            </button>
+        </div>
+
+        <!-- Step 3: Chat -->
+        <div class="section-card" id="step3Section">
+            <div class="section-header">
+                <div class="section-icon">💬</div>
+                <div>
+                    <h2>محادثة المساعد الذكي</h2>
+                    <p>اسأل أي سؤال عن قطتك وسنجيبك</p>
+                </div>
+            </div>
+
+            <!-- Cat Profile Summary -->
+            <div class="cat-profile-summary" id="catProfileSummary2">
+                <div class="no-image" id="catSummaryImage2">🐱</div>
+                <div class="cat-profile-info">
+                    <strong id="catSummaryBreed2">السلالة</strong>
+                    <span id="catSummaryDetails2">الجنس • العمر</span>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-avatar">🐱</div>
+                    <div>
+                        <h3>بطل الحيوانات الأليفة</h3>
+                        <span>● متصل الآن</span>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message agent">
+                        يا هلا! 🐱 أنا جاهز أجاوب على أي سؤال عن قطتك. اختر سؤال من الأسئلة الشائعة أو اكتب سؤالك.
+                    </div>
+                </div>
+
+                <div class="popular-questions">
+                    <button class="question-chip" onclick="askQuestion('ما هو أفضل طعام لهذه السلالة؟')">🍽️ أفضل طعام</button>
+                    <button class="question-chip" onclick="askQuestion('كيف أعتني بفراء قطتي؟')">✨ العناية بالفراء</button>
+                    <button class="question-chip" onclick="askQuestion('ما هي المشاكل الصحية الشائعة؟')">🏥 المشاكل الصحية</button>
+                    <button class="question-chip" onclick="askQuestion('كم مرة يجب أن أحمم قطتي؟')">🛁 الاستحمام</button>
+                    <button class="question-chip" onclick="askQuestion('كيف أدرب قطتي؟')">🎯 التدريب</button>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+                    <button class="chat-send-btn" id="chatSendBtn" onclick="sendChatMessage()">إرسال</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // State
+        let currentStep = 1;
+        let breedMethod = null;
+        let selectedFile = null;
+        let selectedGender = null;
+        let catBreed = '';
+        let catAnalysisResult = '';
+        let currentCatAge = 0;
+        let vaccinesData = [];
+        let completedVaccines = [];
+        let chatHistory = [];
+        let catImageUrl = null;
+
+        // Elements
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImage = document.getElementById('previewImage');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const catAgeInput = document.getElementById('catAge');
+        const breedInput = document.getElementById('breedInput');
+
+        // Event Listeners
+        uploadZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+        catAgeInput.addEventListener('input', function(e) {
+            checkFormValid();
+        });
+        breedInput.addEventListener('input', checkFormValid);
+
+        function selectBreedMethod(method) {
+            breedMethod = method;
+            document.querySelectorAll('.breed-option').forEach(opt => opt.classList.remove('active'));
+            document.querySelector(`[data-method="${method}"]`).classList.add('active');
+
+            document.getElementById('manualBreedSection').classList.toggle('active', method === 'manual');
+            document.getElementById('photoBreedSection').classList.toggle('active', method === 'photo');
+
+            checkFormValid();
+        }
+
+        function selectGender(gender) {
+            selectedGender = gender;
+            document.querySelectorAll('.gender-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-gender="${gender}"]`).classList.add('active');
+            checkFormValid();
+        }
+
+        function handleFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                alert('الرجاء اختيار ملف صورة صحيح');
+                return;
+            }
+            selectedFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImage.src = e.target.result;
+                catImageUrl = e.target.result;
+                previewContainer.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+            checkFormValid();
+        }
+
+        function checkFormValid() {
+            let valid = false;
+            if (breedMethod === 'manual') {
+                valid = breedInput.value.trim() && selectedGender && catAgeInput.value;
+            } else if (breedMethod === 'photo') {
+                valid = selectedFile && selectedGender && catAgeInput.value;
+            }
+            analyzeBtn.disabled = !valid;
+        }
+
+        function goToStep(step) {
+            if (step > 1 && !catBreed) {
+                alert('يرجى إكمال معلومات القط أولاً');
+                return;
+            }
+
+            currentStep = step;
+
+            // Update progress steps
+            document.querySelectorAll('.progress-step').forEach(el => {
+                const stepNum = parseInt(el.dataset.step);
+                el.classList.remove('active', 'completed');
+                if (stepNum === step) {
+                    el.classList.add('active');
+                } else if (stepNum < step) {
+                    el.classList.add('completed');
+                    el.querySelector('.step-num').textContent = '✓';
+                }
+            });
+
+            // Show/hide sections
+            document.querySelectorAll('.section-card').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step${step}Section`).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Vaccine schedule data
+        const vaccineSchedule = [
+            { name: 'لقاح FVRCP (ثلاثي) - الجرعة الأولى', weeks: 8 },
+            { name: 'لقاح FVRCP (ثلاثي) - الجرعة الثانية', weeks: 12 },
+            { name: 'لقاح FVRCP (ثلاثي) - الجرعة الثالثة', weeks: 16 },
+            { name: 'لقاح داء الكلب (إلزامي)', weeks: 16 },
+            { name: 'لقاح اللوكيميا القططية (FeLV)', weeks: 20 },
+            { name: 'الفحص البيطري السنوي', weeks: 52 },
+        ];
+
+        function calculateVaccines(catAgeMonths) {
+            const today = new Date();
+            const catAgeInWeeks = catAgeMonths * 4.33;
+
+            return vaccineSchedule.map((vaccine, index) => {
+                const weeksUntilVaccine = vaccine.weeks - catAgeInWeeks;
+                let appointmentDate = new Date(today);
+
+                if (weeksUntilVaccine > 0) {
+                    appointmentDate.setDate(today.getDate() + Math.round(weeksUntilVaccine * 7));
+                } else {
+                    appointmentDate.setDate(today.getDate() + 7 + (index * 7));
+                }
+
+                return {
+                    ...vaccine,
+                    scheduledDate: appointmentDate.toISOString().split('T')[0],
+                    isPastDue: weeksUntilVaccine <= 0,
+                };
+            });
+        }
+
+        async function analyzeBreed() {
+            currentCatAge = parseInt(catAgeInput.value);
+            const genderText = selectedGender === 'male' ? 'ذكر' : 'أنثى';
+
+            document.getElementById('loading').style.display = 'block';
+            analyzeBtn.style.display = 'none';
+
+            try {
+                if (breedMethod === 'manual') {
+                    // User knows the breed - no need to call API
+                    catBreed = breedInput.value.trim();
+                    catAnalysisResult = `**السلالة**: ${catBreed}\n\nتم تسجيل سلالة قطتك. يمكنك الآن المتابعة لجدول التطعيمات أو السؤال عن أي شيء.`;
+
+                    // Calculate vaccines locally
+                    const calculatedVaccines = calculateVaccines(currentCatAge);
+                    vaccinesData = calculatedVaccines;
+                    setupVaccines(calculatedVaccines);
+
+                } else {
+                    // Analyze photo via API
+                    const formData = new FormData();
+                    formData.append('file', selectedFile);
+                    formData.append('catAge', catAgeInput.value);
+
+                    const response = await fetch('/analyze', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await response.json();
+
+                    if (data.error) throw new Error(data.error);
+
+                    catAnalysisResult = data.response;
+                    catBreed = extractBreedFromResponse(data.response);
+
+                    if (data.vaccines && data.vaccines.length > 0) {
+                        vaccinesData = data.vaccines;
+                        setupVaccines(data.vaccines);
+                    }
+                }
+
+                // Show result
+                document.getElementById('analysisContent').innerHTML = formatAgentResponse(catAnalysisResult);
+                document.getElementById('analysisResult').classList.add('show');
+                document.getElementById('nextToStep2Btn').style.display = 'block';
+
+                // Update cat profile summaries
+                updateCatProfileSummary();
+
+            } catch (error) {
+                alert('خطأ: ' + error.message);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                analyzeBtn.style.display = 'block';
+            }
+        }
+
+        function extractBreedFromResponse(response) {
+            // Try to extract breed name from response
+            const match = response.match(/السلالة[:\s]*\**([^*\n]+)/);
+            return match ? match[1].trim() : 'غير محدد';
+        }
+
+        function formatAgentResponse(text) {
+            // Convert markdown-style formatting to HTML
+            let formatted = text
+                // Bold text
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                // Numbered lists
+                .replace(/(\d+)\.\s+/g, '<br><strong>$1.</strong> ')
+                // Bullet points
+                .replace(/[-•]\s+/g, '<br>• ')
+                // Line breaks
+                .replace(/\n/g, '<br>');
+
+            return formatted;
+        }
+
+        function updateCatProfileSummary() {
+            const genderText = selectedGender === 'male' ? 'ذكر' : 'أنثى';
+            const details = `${genderText} • ${currentCatAge} شهور`;
+
+            // Update summaries
+            ['', '2'].forEach(suffix => {
+                const breedEl = document.getElementById(`catSummaryBreed${suffix}`);
+                const detailsEl = document.getElementById(`catSummaryDetails${suffix}`);
+                const imageEl = document.getElementById(`catSummaryImage${suffix}`);
+
+                if (breedEl) breedEl.textContent = catBreed;
+                if (detailsEl) detailsEl.textContent = details;
+
+                if (catImageUrl && imageEl) {
+                    const img = document.createElement('img');
+                    img.src = catImageUrl;
+                    img.style.cssText = 'width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 3px solid white;';
+                    imageEl.parentNode.replaceChild(img, imageEl);
+                }
+            });
+        }
+
+        function setupVaccines(vaccines) {
+            vaccinesData = vaccines;
+            document.getElementById('vaccinesCheckList').innerHTML = vaccines.map((v, i) => `
+                <div class="vaccine-check-item" data-index="${i}" onclick="toggleVaccineCheck(${i})">
+                    <div class="checkbox"></div>
+                    <div class="vaccine-info">
+                        <strong>${v.name}</strong>
+                        <span>الأسبوع ${v.weeks}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleVaccineCheck(index) {
+            const item = document.querySelector(`.vaccine-check-item[data-index="${index}"]`);
+            if (completedVaccines.includes(index)) {
+                completedVaccines = completedVaccines.filter(i => i !== index);
+                item.classList.remove('checked');
+                item.querySelector('.checkbox').textContent = '';
+            } else {
+                completedVaccines.push(index);
+                item.classList.add('checked');
+                item.querySelector('.checkbox').textContent = '✓';
+            }
+        }
+
+        function showVaccineSchedule() {
+            const remaining = vaccinesData.filter((v, i) => !completedVaccines.includes(i));
+
+            if (remaining.length === 0) {
+                alert('🎉 ممتاز! قطتك أخذت جميع التطعيمات!');
+                document.getElementById('vaccinesScheduleSection').classList.remove('show');
+                return;
+            }
+
+            document.getElementById('vaccinesList').innerHTML = remaining.map(v => {
+                const idx = vaccinesData.indexOf(v);
+                const dateStr = v.scheduledDate ? new Date(v.scheduledDate).toLocaleDateString('ar-SA') : '';
+                return `
+                    <div class="schedule-item ${v.isPastDue ? 'past-due' : ''}">
+                        <div class="schedule-info">
+                            <strong>${v.name}</strong>
+                            <span>${v.isPastDue ? '⚠️ متأخر - ' : ''}الموعد: ${dateStr}</span>
+                        </div>
+                        <button class="schedule-action" onclick="scheduleVaccine(${idx})">
+                            ➕ إضافة للتقويم
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('vaccinesScheduleSection').classList.add('show');
+        }
+
+        function scheduleVaccine(index) {
+            const vaccine = vaccinesData[index];
+            let appointmentDate = vaccine.scheduledDate ? new Date(vaccine.scheduledDate) : new Date();
+            appointmentDate.setHours(10, 0, 0, 0);
+
+            const endDate = new Date(appointmentDate.getTime() + 60 * 60 * 1000);
+
+            const formatDate = (date) => {
+                const y = date.getFullYear();
+                const m = String(date.getMonth() + 1).padStart(2, '0');
+                const d = String(date.getDate()).padStart(2, '0');
+                const h = String(date.getHours()).padStart(2, '0');
+                const min = String(date.getMinutes()).padStart(2, '0');
+                return `${y}${m}${d}T${h}${min}00`;
+            };
+
+            const icsContent = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pets Hero//Cat Care//AR
+BEGIN:VEVENT
+UID:vaccine-${Date.now()}-${index}@petshero
+DTSTAMP:${formatDate(new Date())}
+DTSTART:${formatDate(appointmentDate)}
+DTEND:${formatDate(endDate)}
+SUMMARY:${vaccine.name}
+DESCRIPTION:تطعيم القط - من تطبيق Pets Hero
+LOCATION:العيادة البيطرية
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:تذكير: موعد تطعيم القط غداً
+END:VALARM
+END:VEVENT
+END:VCALENDAR`;
+
+            const blob = new Blob([icsContent], { type: 'text/calendar' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `vaccine-${vaccine.weeks}.ics`;
+            link.click();
+            URL.revokeObjectURL(url);
+
+            alert(`📅 تم تحميل ملف التقويم!\n\nالتاريخ: ${appointmentDate.toLocaleDateString('ar-SA')}`);
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendChatMessage();
+        }
+
+        async function sendChatMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const chatMessages = document.getElementById('chatMessages');
+            const message = chatInput.value.trim();
+
+            if (!message) return;
+
+            chatInput.disabled = true;
+            document.getElementById('chatSendBtn').disabled = true;
+
+            chatMessages.innerHTML += `<div class="chat-message user">${message}</div>`;
+            chatInput.value = '';
+            chatHistory.push({ role: 'user', content: message });
+
+            // Add loading indicator
+            const loadingId = 'loading-' + Date.now();
+            chatMessages.innerHTML += `<div class="chat-message agent" id="${loadingId}">جاري الكتابة...</div>`;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message,
+                        context: {
+                            gender: selectedGender,
+                            age: currentCatAge,
+                            breed: catBreed,
+                            analysis: catAnalysisResult
+                        },
+                        history: chatHistory
+                    })
+                });
+
+                const data = await response.json();
+
+                // Remove loading
+                document.getElementById(loadingId)?.remove();
+
+                if (data.response) {
+                    const formattedResponse = formatAgentResponse(data.response);
+                    chatMessages.innerHTML += `<div class="chat-message agent">${formattedResponse}</div>`;
+                    chatHistory.push({ role: 'assistant', content: data.response });
+                }
+            } catch (error) {
+                document.getElementById(loadingId)?.remove();
+                chatMessages.innerHTML += `<div class="chat-message agent">عذراً، حدث خطأ. حاول مرة أخرى.</div>`;
+            } finally {
+                chatInput.disabled = false;
+                document.getElementById('chatSendBtn').disabled = false;
+                chatInput.focus();
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
