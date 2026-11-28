@@ -1,0 +1,11 @@
+node_modules
+dist
+.mastra
+output.txt
+.env
+.env.development
+*.db
+*.db-*
+token.json
+uploads/
+.DS_Store
